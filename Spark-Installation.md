@@ -11,6 +11,34 @@ http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.h
 ### To verify the installation:
 On Windows open a Command Prompt or on OS X / Ubuntu open a Terminal and type java -version. You should see something that starts with java version "1.8.0_77".
 
+## Installing Scala:
+### On Ubuntu:
+    sudo apt-get remove scala-library scala
+    sudo wget www.scala-lang.org/files/archive/scala-2.11.4.deb
+    sudo dpkg -i scala-2.10.4.deb
+    sudo apt-get update
+    sudo apt-get install scala
+    sudo wget https://bintray.com/artifact/download/sbt/debian/sbt-0.13.6.deb
+    sudo dpkg -i sbt-0.13.6.deb 
+    sudo apt-get update
+    sudo apt-get install sbt
+
+Add the following line to ~/.bashrc file.
+
+    $ export PATH = $PATH:/usr/local/scala/bin
+
+Aftr installation, to verify if scala has been installed correctly, execute the following command:
+
+    $scala -version
+
+On Mac OS:
+$ brew update
+$ brew install scala
+$ brew install sbt
+
+### For Windows:
+http://www.scala-lang.org/download/
+
 ## Installing the Spark binaries:
 
 ### On Windows:
@@ -21,9 +49,9 @@ https://drive.google.com/open?id=0Bwj0XiamGHUER1ZrVzZQOXh4NFU
 The file will now probably be in your Downloads directory. UnRAR it into your working Spark directory.
 Open a Command Prompt/Git Bash in Windows.
 Change to the spark-1.6.1-bin-hadoop2.6\bin sub directory.
-On Windows run pyspark.cmd after setting the necessary environment variables.
+On Windows run pyspark.cmd after setting the necessary environment variables for Java.
 On Windows, if you have a window pop up that says Windows Firewall has blocked Java, click Allow Access.
-You should know see the spark-shell console open up.
+You should know see the pyspark-shell console open up.
 
 ### On OS X/Ubuntu:
 
@@ -70,4 +98,27 @@ If spark is installed successfully then you will find the following output.
     scala> 
 
 
+## Installing Python and Jupyter notebooks
+Download the Anaconda Python 2.7 installer for your operating system.
 
+https://www.continuum.io/downloads
+
+When installing, you can use the defaults but make sure the “Add Anaconda to my PATH” option is checked. We recommend installing Python 2.7 for the purpose of this workshop.
+
+On Windows open a Command Prompt or on OS X open a Terminal and type python --version You should see something like Python 2.7.11 :: Anaconda 4.0.0 (64-bit)
+
+To make sure notebooks are working, type jupyter notebook in cmd/terminal/bash. You should have a browser window come up with the jupyter notebook interface in it. To exit, close the browser window and press Ctl-C in the Terminal window to shut down the notebook server.
+
+https://drive.google.com/open?id=0Bwj0XiamGHUEZnhFRWdyc2IxMDA
+
+Download the above Jupyter iPython Notebook.
+Download the Spark_Workshop_Notebook.ipynb by right-clicking on that link and choosing “Save as File”.
+Move the Spark_Workshop_Notebook.ipynb to the Spark Workshop directory you created earlier.
+Open a Command Prompt in Windows or Terminal in OS X and change to the Spark Workshop directory.
+Run the following command:
+
+    jupyter notebook
+
+In the browser window that opens, click on the PySpark_Workshop_Notebook.ipynb file to open it.
+Edit the variable spark_home to be the full path to the directory that contains the extracted Spark programs.
+Run the cells and make sure you get no errors.
