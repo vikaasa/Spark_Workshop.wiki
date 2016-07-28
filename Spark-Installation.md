@@ -109,11 +109,14 @@ On Windows open a Command Prompt or on OS X open a Terminal and type python --ve
 
 To make sure notebooks are working, type jupyter notebook in cmd/terminal/bash. You should have a browser window come up with the jupyter notebook interface in it. To exit, close the browser window and press Ctl-C in the Terminal window to shut down the notebook server.
 
+Clone this workshop repo on your local machine using the following command (Install git first!)
+
+    git clone https://github.com/vikaasa/Spark_Workshop.wiki.git
+
+Alternatively, download the jupyter notebook from the following link:
 https://drive.google.com/open?id=0Bwj0XiamGHUEZnhFRWdyc2IxMDA
 
-Download the above Jupyter iPython Notebook.
-Download the Spark_Workshop_Notebook.ipynb by right-clicking on that link and choosing “Save as File”.
-Move the Spark_Workshop_Notebook.ipynb to the Spark Workshop directory you created earlier.
+Move the PySpark_Workshop_Notebook.ipynb to the Spark Workshop directory you created earlier.
 Open a Command Prompt in Windows or Terminal in OS X and change to the Spark Workshop directory.
 Run the following command:
 
