@@ -62,11 +62,15 @@ http://spark.apache.org/downloads.html
 You can choose the latest stable version if you wish (2.0.0 was released on July 26th), but for the purpose of this workshop we will be using Spark version 1.6.1. Select version 1.6.1, “Pre-built for Hadoop 2.6 and later”, and “Select Apache Mirror”. You can then click on the file named “spark-1.6.1-bin-hadoop2.6.tgz” and download it to your computer. Copy the file to your home directory, and unzip them using the following command (change the file name accordingly):
 
     tar xvf spark-1.6.1-bin-hadoop2.6.tgz
-    mv spark-1.6.1-bin-hadoop2.6 /usr/local/spark
+    mv spark-1.6.1-bin-hadoop2.6 /srv/spark
 
 Add the following line to ~/.bashrc file. It means adding the location, where the spark software file are located to the PATH variable.
 
-    export PATH = $PATH:/usr/local/spark/bin
+    export PATH = $PATH:/srv/spark/bin
+    export SPARK_HOME=/srv/spark
+    export PATH=$SPARK_HOME/bin:$PATH
+    export PYTHONPATH=$SPARK_HOME/python/:$PYTHONPATH
+    export PYTHONPATH=$SPARK_HOME/python/lib/py4j-0.9-src.zip:$PYTHONPATH
 
 Use the following command for sourcing the ~/.bashrc file.
 
@@ -105,16 +109,18 @@ https://www.continuum.io/downloads
 
 When installing, you can use the defaults but make sure the “Add Anaconda to my PATH” option is checked. We recommend installing Python 2.7 for the purpose of this workshop.
 
-On Windows open a Command Prompt or on OS X open a Terminal and type python --version You should see something like Python 2.7.11 :: Anaconda 4.0.0 (64-bit)
+### For Linux:
+Type the following command to install Anaconda 2.7:
+
+    pip install conda
+
+On Windows open a Command Prompt or on Ubuntu or OS X open a Terminal and type python --version You should see something like Python 2.7.11 :: Anaconda 4.0.0 (64-bit)
 
 To make sure notebooks are working, type jupyter notebook in cmd/terminal/bash. You should have a browser window come up with the jupyter notebook interface in it. To exit, close the browser window and press Ctl-C in the Terminal window to shut down the notebook server.
 
 Clone this workshop repo on your local machine using the following command (Install git first!)
 
     git clone https://github.com/vikaasa/Spark_Workshop.wiki.git
-
-Alternatively, download the jupyter notebook from the following link:
-https://drive.google.com/open?id=0Bwj0XiamGHUEZnhFRWdyc2IxMDA
 
 Move the PySpark_Workshop_Notebook.ipynb to the Spark Workshop directory you created earlier.
 Open a Command Prompt in Windows or Terminal in OS X and change to the Spark Workshop directory.
@@ -125,3 +131,14 @@ Run the following command:
 In the browser window that opens, click on the PySpark_Workshop_Notebook.ipynb file to open it.
 Edit the variable spark_home to be the full path to the directory that contains the extracted Spark programs.
 Run the cells and make sure you get no errors.
+
+## Installing NLTK
+
+Installation instructions for the NLTK library are given in the following link:
+http://www.nltk.org/install.html
+
+After installing nltk, we need to download the required nltk data:
+Open the python console, and type:
+
+    import nltk
+    nltk.download("stopwords")
