@@ -62,11 +62,11 @@ http://spark.apache.org/downloads.html
 You can choose the latest stable version if you wish (2.0.0 was released on July 26th), but for the purpose of this workshop we will be using Spark version 1.6.1. Select version 1.6.1, “Pre-built for Hadoop 2.6 and later”, and “Select Apache Mirror”. You can then click on the file named “spark-1.6.1-bin-hadoop2.6.tgz” and download it to your computer. Copy the file to your home directory, and unzip them using the following command (change the file name accordingly):
 
     tar xvf spark-1.6.1-bin-hadoop2.6.tgz
-    mv spark-1.6.1-bin-hadoop2.6 /srv/spark
+    sudo mv spark-1.6.1-bin-hadoop2.6 /srv/spark
 
 Add the following line to ~/.bashrc file. It means adding the location, where the spark software file are located to the PATH variable.
 
-    export PATH = $PATH:/srv/spark/bin
+    export PATH=$PATH:/srv/spark/bin
     export SPARK_HOME=/srv/spark
     export PATH=$SPARK_HOME/bin:$PATH
     export PYTHONPATH=$SPARK_HOME/python/:$PYTHONPATH
@@ -74,7 +74,7 @@ Add the following line to ~/.bashrc file. It means adding the location, where th
 
 Use the following command for sourcing the ~/.bashrc file.
 
-    $ source ~/.bashrc
+    $ sudo source ~/.bashrc
 
 Write the following command for opening Spark shell.
 
